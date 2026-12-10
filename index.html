@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Navigate By Abstraction: Learning Accurate Quadruped Navigation on Rough Terrain</title>
+  <meta name="description" content="NBA is the first method for accurate quadruped navigation over rough terrain in highly constrained environments, learning how the robot moves and which body parts may collide under a given locomotion policy.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Navigate By Abstraction: Learning Accurate Quadruped Navigation on Rough Terrain">
+  <meta property="og:description" content="NBA is the first method for accurate quadruped navigation over rough terrain in highly constrained environments, learning how the robot moves and which body parts may collide under a given locomotion policy.">
+  <meta property="og:image" content="static/images/social_card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script>
+    // The data-collection clip is shown as a 3D replay (static/viewer3d/) when the browser has import maps and
+    // WebGL 2; otherwise the page keeps the mp4.
+    (function () {
+      try {
+        if (!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) { return; }
+        var gl = document.createElement('canvas').getContext('webgl2');
+        if (!gl) { return; }
+        var lose = gl.getExtension('WEBGL_lose_context');
+        if (lose) { lose.loseContext(); }
+        document.documentElement.classList.add('has-3d');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="static/css/site.css?v=22">
+  <link rel="stylesheet" href="static/viewer3d/viewer.css?v=3">
+  <link rel="stylesheet" href="static/viewer3d/cammode.css?v=1">
+  <link rel="stylesheet" href="static/viewer3d/predict.css?v=4">
+  <link rel="stylesheet" href="static/viewer3d/navreplay.css?v=5">
+  <link rel="stylesheet" href="static/viewer3d/wbpredict.css?v=2">
+  <link rel="stylesheet" href="static/viewer3d/gsreplay.css?v=4">
+  <link rel="stylesheet" href="static/viewer3d/bagreplay.css?v=1">
+  <link rel="stylesheet" href="static/css/i18n.css?v=1">
+  
+  <script src="static/js/i18n.js?v=1"></script>
+  <script type="importmap">{ "imports": { "three": "./static/viewer3d/vendor/three.module.min.js", "three/addons/": "./static/viewer3d/vendor/addons/" } }</script>
+</head>
+<body>
+
+  <header class="hero hero--photo">
+    <h1 class="hero__title">Navigate By Abstraction</h1>
+    <p class="hero__subtitle">Learning Accurate Quadruped Navigation on Rough Terrain</p>
+
+    <p class="hero__authors">
+      <a href="https://yuanjielu-64.github.io/">Yuanjie Lu</a><sup>1</sup>,
+      <a href="https://www.microsoft.com/en-us/research/people/dongqihan/">Dongqi Han</a><sup>2</sup>,
+      
+      Zhenyu Hou<sup>1</sup>,
+      <a href="https://www.microsoft.com/en-us/research/people/dongsli/">Dongsheng Li</a><sup>2</sup>,
+      <a href="https://chengzhi-mao.github.io/">Chengzhi Mao</a><sup>3</sup>,
+      <a href="https://people.cs.gmu.edu/~xiao/">Xuesu Xiao</a><sup>1</sup>
+    </p>
+    <p class="hero__affiliations">
+      <sup>1</sup>George Mason University, <sup>2</sup>Microsoft Research Asia, <sup>3</sup>Rutgers University
+    </p>
+
+    <nav class="hero__links" aria-label="Paper resources">
+      <a class="pill pill--soon" href="#" aria-disabled="true" tabindex="-1" title="Coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM13 3.5V8h4.5z"/></svg>arXiv
+      </a>
+      <a class="pill pill--soon" href="#" aria-disabled="true" tabindex="-1" title="Coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM13 3.5V8h4.5zM8.5 12h7v1.5h-7zm0 3h7v1.5h-7z"/></svg>Paper
+      </a>
+      <a class="pill pill--soon" href="#" aria-disabled="true" tabindex="-1" title="Coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm7 3.5v7l6-3.5z"/></svg>Video
+      </a>
+      <a class="pill pill--soon" href="#" aria-disabled="true" tabindex="-1" title="Coming soon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 7.4 4 12l4.6 4.6 1.4-1.4L6.8 12 10 8.8zm6.8 0L14 8.8l3.2 3.2-3.2 3.2 1.4 1.4L20 12z"/></svg>Code
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="flagship">
+          
+          <div class="media"><video data-src="static/videos/hero_sim_moe.mp4" poster="static/posters/hero_sim_moe.jpg" muted loop playsinline preload="none"></video><span class="media__tag">2× · MoE-CTS</span></div>
+          
+          <div class="media"><video data-src="static/videos/hero_outdoor.mp4" poster="static/posters/hero_outdoor.jpg" muted loop playsinline preload="none"></video><span class="media__tag">2× · MoE-CTS</span></div>
+        </div>
+        <p class="flagship__summary">
+          NBA is the first method for accurate quadruped navigation over rough terrain in highly constrained
+          environments, learning how the robot moves and which body parts may collide under a given locomotion policy.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap wrap--text">
+        <h2 class="section-title">Abstract</h2>
+        <div class="abstract">
+          <p>
+            Autonomous quadruped navigation over rough terrain has primarily focused on relatively open spaces, whereas
+            navigation in such terrain within highly constrained environments remains largely unexplored. Existing
+            methods typically assume the robot moves as commanded and approximate its shape with fixed geometric
+            primitives, overlooking terrain-induced motion deviations and leg configurations, which are tolerable in
+            open spaces but risk collisions in tight spaces. To fill this gap, we present Navigate By Abstraction (NBA), the first method for accurate quadruped
+            navigation over rough terrain in highly constrained environments. NBA learns a whole-body abstraction of
+            the robot under a given locomotion policy: a dynamics component predicts the base pose and joint angles
+            with a terrain-conditioned recurrent graph neural network, and a geometric component reconstructs the
+            robot's shape from these predictions and restricts fine collision checks to the highest-risk body parts.
+            Since learned abstractions are often specific to the underlying locomotion policy, a hypernetwork
+            conditioned on a pretrained foundation model generates them for fine-tuned and unseen policies in a
+            few-shot or zero-shot manner. We hypothesize that terrain-conditioned whole-body prediction and selective
+            collision checking enable accurate real-time navigation, and that generated abstractions outperform
+            baselines trained on the target policy's full data. In preliminary simulations, NBA reduces position
+            prediction error by 32% and the collision rate by 55%, and improves the navigation score by 16% over the
+            strongest baseline. Real-world experiments on the Unitree Go2 further show that NBA reduces position
+            prediction error by 21% and achieves better navigation performance.
+          </p>
+        </div>
+      </div>
+      <div class="wrap wrap--figure">
+        <figure class="figure">
+          <a href="static/images/training_pipeline.png" target="_blank" rel="noopener"><img src="static/images/training_pipeline.png" alt="Training pipeline of NBA: data collection, sampling, the dynamics component, the geometric component and the loss functions" width="2366" height="907" loading="lazy"></a>
+          <figcaption><strong>Training pipeline.</strong> A recurrent GNN and four heads (recovery, clearance, selector, contact) are trained on simulated and real trajectories.</figcaption>
+        </figure>
+        <figure class="figure">
+          <a href="static/images/deployment.png" target="_blank" rel="noopener"><img src="static/images/deployment.png" alt="Deployment of NBA with a sampling-based planner, from the current state through the dynamics abstraction and the four heads" width="2380" height="709" loading="lazy"></a>
+          <figcaption><strong>Deployment with a sampling-based planner.</strong> The dynamics abstraction rolls out candidate commands; the heads score them, check the first command, and recover when the robot is stuck.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="experiments" id="experiments">
+
+      <div class="mode-switch">
+        <div class="mode-switch__list" role="tablist" aria-label="Where the experiments were run">
+          <button class="mode-switch__tab" type="button" role="tab" id="tab-sim" aria-controls="mode-sim" aria-selected="true">Simulation</button>
+          <button class="mode-switch__tab" type="button" role="tab" id="tab-real" aria-controls="mode-real" aria-selected="false" tabindex="-1">Real World</button>
+        </div>
+      </div>
+
+      <div class="mode-panel" id="mode-sim" role="tabpanel" aria-labelledby="tab-sim">
+
+        <p class="mode-note">NBA is labelled &ldquo;Ours&rdquo; in the clips.</p>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="section-title">Data Collection Across Locomotion Policies and Environments</h2>
+            <div class="video-single v3d-slot">
+              
+              <div data-viewer3d data-video="static/videos/sim_collect.mp4" data-video-poster="static/posters/sim_collect.jpg"></div>
+              <figure class="video-card v3d-fallback"><video data-src="static/videos/sim_collect.mp4" poster="static/posters/sim_collect.jpg" muted loop playsinline controls preload="none"></video></figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="section-title">Navigation with Four Locomotion Policies</h2>
+            
+            <div class="v3d-slot">
+              
+              <div class="video-single" data-navreplay data-scenes="policies_1,policies_2,policies_3" data-labels="Example 1,Example 2,Example 3" data-video="static/videos/sim_policies_tiers.mp4" data-video-poster="static/posters/sim_policies_tiers.jpg"></div>
+              <div class="v3d-fallback">
+                <div class="scene-tabs" role="tablist" aria-label="Four locomotion policies example">
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-pol-1" aria-controls="pol-1" aria-selected="true">Example 1</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-pol-2" aria-controls="pol-2" aria-selected="false" tabindex="-1">Example 2</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-pol-3" aria-controls="pol-3" aria-selected="false" tabindex="-1">Example 3</button>
+                </div>
+                <div class="video-single">
+                  <figure class="video-card scene-panel" id="pol-1" role="tabpanel" aria-labelledby="tab-pol-1"><video data-src="static/videos/sim_policies_tiers.mp4" poster="static/posters/sim_policies_tiers.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card scene-panel" id="pol-2" role="tabpanel" aria-labelledby="tab-pol-2" hidden><video data-src="static/videos/sim_policies_w103.mp4" poster="static/posters/sim_policies_w103.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card scene-panel" id="pol-3" role="tabpanel" aria-labelledby="tab-pol-3" hidden><video data-src="static/videos/sim_policies_w191.mp4" poster="static/posters/sim_policies_w191.jpg" muted loop playsinline controls preload="none"></video></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="section-title">One Policy across Four Simulators</h2>
+            <div class="v3d-slot">
+              
+              <div class="video-single" data-navreplay data-scenes="simulators_1" data-labels="3D replay" data-video="static/videos/sim_simulators_notitle.mp4" data-video-poster="static/posters/sim_simulators_notitle.jpg"></div>
+              <div class="v3d-fallback">
+                <div class="video-single">
+                  <figure class="video-card"><video data-src="static/videos/sim_simulators_notitle.mp4" poster="static/posters/sim_simulators_notitle.jpg" muted loop playsinline controls preload="none"></video></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="section-title">Comparison with Five Baseline Models</h2>
+            
+            <div class="v3d-slot">
+              
+              <div class="video-single" data-navreplay data-scenes="baselines_1,baselines_2" data-labels="Example 1,Example 2" data-video="static/videos/sim_methods.mp4" data-video-poster="static/posters/sim_methods.jpg"></div>
+              <div class="v3d-fallback">
+                <div class="scene-tabs" role="tablist" aria-label="Baseline comparison example">
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-base-1" aria-controls="base-1" aria-selected="true">Example 1</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-base-2" aria-controls="base-2" aria-selected="false" tabindex="-1">Example 2</button>
+                </div>
+                <div class="video-single">
+                  <figure class="video-card scene-panel" id="base-1" role="tabpanel" aria-labelledby="tab-base-1"><video data-src="static/videos/sim_methods.mp4" poster="static/posters/sim_methods.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card scene-panel" id="base-2" role="tabpanel" aria-labelledby="tab-base-2" hidden><video data-src="static/videos/sim_methods_w103quad.mp4" poster="static/posters/sim_methods_w103quad.jpg" muted loop playsinline controls preload="none"></video></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="section-title">Integration with Five Motion Planners</h2>
+            
+            <div class="v3d-slot">
+              
+              <div class="video-single" data-navreplay data-scenes="planners_1,planners_2,planners_3,planners_4" data-labels="Example 1,Example 2,Example 3,Example 4" data-video="static/videos/sim_planners.mp4" data-video-poster="static/posters/sim_planners.jpg"></div>
+              <div class="v3d-fallback">
+                <div class="scene-tabs" role="tablist" aria-label="Motion planner example">
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-plan-1" aria-controls="plan-1" aria-selected="true">Example 1</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-plan-2" aria-controls="plan-2" aria-selected="false" tabindex="-1">Example 2</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-plan-3" aria-controls="plan-3" aria-selected="false" tabindex="-1">Example 3</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-plan-4" aria-controls="plan-4" aria-selected="false" tabindex="-1">Example 4</button>
+                </div>
+                <div class="video-single">
+                  <figure class="video-card scene-panel" id="plan-1" role="tabpanel" aria-labelledby="tab-plan-1"><video data-src="static/videos/sim_planners.mp4" poster="static/posters/sim_planners.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card scene-panel" id="plan-2" role="tabpanel" aria-labelledby="tab-plan-2" hidden><video data-src="static/videos/sim_planners_himloco_w263.mp4" poster="static/posters/sim_planners_himloco_w263.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card scene-panel" id="plan-3" role="tabpanel" aria-labelledby="tab-plan-3" hidden><video data-src="static/videos/sim_planners_moe_w124.mp4" poster="static/posters/sim_planners_moe_w124.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card scene-panel" id="plan-4" role="tabpanel" aria-labelledby="tab-plan-4" hidden><video data-src="static/videos/sim_planners_w26.mp4" poster="static/posters/sim_planners_w26.jpg" muted loop playsinline controls preload="none"></video></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            
+            <h2 class="section-title">Whole-Body Prediction and Selective Collision Checking</h2>
+            <div class="v3d-slot">
+              
+              <div class="video-single" data-wbpredict data-video="static/videos/sim_demo_all.mp4" data-video-poster="static/posters/sim_demo_all.jpg"></div>
+              <div class="v3d-fallback">
+                <div class="scene-tabs" role="tablist" aria-label="Whole-body prediction scene">
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-demo-barn" aria-controls="demo-barn" aria-selected="true">BARN</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-demo-stairs" aria-controls="demo-stairs" aria-selected="false" tabindex="-1">Stairs</button>
+                </div>
+                <div class="video-single">
+                  <figure class="video-card scene-panel" id="demo-barn" role="tabpanel" aria-labelledby="tab-demo-barn"><video data-src="static/videos/sim_demo_barn.mp4" poster="static/posters/sim_demo_barn.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card scene-panel" id="demo-stairs" role="tabpanel" aria-labelledby="tab-demo-stairs" hidden><video data-src="static/videos/sim_demo_stairs.mp4" poster="static/posters/sim_demo_stairs.jpg" muted loop playsinline controls preload="none"></video></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            
+            <h2 class="section-title">Prediction Accuracy Compared with Prior Models</h2>
+            <div class="video-single v3d-slot">
+              
+              <div data-predict3d data-video="static/videos/predict_compare_all.mp4" data-video-poster="static/posters/predict_compare_all.jpg"></div>
+              <div class="v3d-fallback">
+                <div class="scene-tabs" role="tablist" aria-label="Prediction comparison scene">
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-pred-barn" aria-controls="pred-barn" aria-selected="true">BARN</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-pred-stairs" aria-controls="pred-stairs" aria-selected="false" tabindex="-1">Stairs</button>
+                </div>
+                <div class="video-single">
+                  <figure class="video-card scene-panel" id="pred-barn" role="tabpanel" aria-labelledby="tab-pred-barn"><video data-src="static/videos/predict_compare_barn2.mp4" poster="static/posters/predict_compare_barn2.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card scene-panel" id="pred-stairs" role="tabpanel" aria-labelledby="tab-pred-stairs" hidden><video data-src="static/videos/predict_compare_stairs2.mp4" poster="static/posters/predict_compare_stairs2.jpg" muted loop playsinline controls preload="none"></video></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            
+            <h2 class="section-title">Stairs, Confined Scenes, Vertical Stair Towers, and Ruins</h2>
+            <div class="v3d-slot">
+              
+              <div class="video-single" data-navreplay data-scenes="stairs,confined,vstairs,ruins" data-video="static/videos/scene2_all.mp4" data-video-poster="static/posters/scene2_all.jpg" data-video-class="video-card--15x8"></div>
+              <div class="v3d-fallback">
+                <div class="scene-tabs" role="tablist" aria-label="Scene">
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-scene-stairs" aria-controls="scene-stairs" aria-selected="true">Stairs</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-scene-confined" aria-controls="scene-confined" aria-selected="false" tabindex="-1">Confined Scenes</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-scene-vstairs" aria-controls="scene-vstairs" aria-selected="false" tabindex="-1">Vertical Stair Towers</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-scene-ruins" aria-controls="scene-ruins" aria-selected="false" tabindex="-1">Ruins</button>
+                </div>
+                <div class="video-single">
+                  <figure class="video-card video-card--15x8 scene-panel" id="scene-stairs" role="tabpanel" aria-labelledby="tab-scene-stairs"><video data-src="static/videos/scene2_stairs.mp4" poster="static/posters/scene2_stairs.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card video-card--15x8 scene-panel" id="scene-confined" role="tabpanel" aria-labelledby="tab-scene-confined" hidden><video data-src="static/videos/scene2_confined_2l.mp4" poster="static/posters/scene2_confined_2l.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card video-card--15x8 scene-panel" id="scene-vstairs" role="tabpanel" aria-labelledby="tab-scene-vstairs" hidden><video data-src="static/videos/scene2_vstairs_v7look.mp4" poster="static/posters/scene2_vstairs_v7look.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card video-card--15x8 scene-panel" id="scene-ruins" role="tabpanel" aria-labelledby="tab-scene-ruins" hidden><video data-src="static/videos/scene2_ruins_2l.mp4" poster="static/posters/scene2_ruins_2l.jpg" muted loop playsinline controls preload="none"></video></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="section-title">Generalizable Abstraction for Unseen Locomotion Policies</h2>
+            <figure class="figure figure--narrow">
+              <a href="static/images/generalizable_abstraction.png" target="_blank" rel="noopener"><img src="static/images/generalizable_abstraction.png" alt="Generalizable abstraction: parameter generation, meta-training across policies, and use on a new policy" width="2070" height="1021" loading="lazy"></a>
+              <figcaption>Generalizable abstraction</figcaption>
+            </figure>
+            
+            <div class="v3d-slot">
+              
+              <div class="video-single" data-navreplay data-scenes="generalize_1,generalize_2,generalize_3" data-labels="Example 1,Example 2,Example 3" data-video="static/videos/sim_generalize.mp4" data-video-poster="static/posters/sim_generalize.jpg"></div>
+              <div class="v3d-fallback">
+                <div class="scene-tabs" role="tablist" aria-label="Generalizable abstraction example">
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-gen-1" aria-controls="gen-1" aria-selected="true">Example 1</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-gen-2" aria-controls="gen-2" aria-selected="false" tabindex="-1">Example 2</button>
+                  <button type="button" class="scene-tabs__tab" role="tab" id="tab-gen-3" aria-controls="gen-3" aria-selected="false" tabindex="-1">Example 3</button>
+                </div>
+                <div class="video-single">
+                  <figure class="video-card scene-panel" id="gen-1" role="tabpanel" aria-labelledby="tab-gen-1"><video data-src="static/videos/sim_generalize.mp4" poster="static/posters/sim_generalize.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card scene-panel" id="gen-2" role="tabpanel" aria-labelledby="tab-gen-2" hidden><video data-src="static/videos/sim_generalize_w37.mp4" poster="static/posters/sim_generalize_w37.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card scene-panel" id="gen-3" role="tabpanel" aria-labelledby="tab-gen-3" hidden><video data-src="static/videos/sim_generalize_w90.mp4" poster="static/posters/sim_generalize_w90.jpg" muted loop playsinline controls preload="none"></video></figure>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="mode-panel" id="mode-real" role="tabpanel" aria-labelledby="tab-real" hidden>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="section-title">Data Collection on the Physical Go2</h2>
+            <div class="video-grid video-grid--2">
+              <figure class="video-card"><video data-src="static/videos/real_collect_flat.mp4" poster="static/posters/real_collect_flat.jpg" muted loop playsinline controls preload="none"></video><figcaption>Flat ground</figcaption></figure>
+              <figure class="video-card"><video data-src="static/videos/real_collect_ramp_clean2.mp4" poster="static/posters/real_collect_ramp_clean2.jpg" muted loop playsinline controls preload="none"></video><figcaption>Ramp</figcaption></figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="section-title">Prediction Accuracy Compared with Prior Models</h2>
+            <p class="lead lead--center">
+              On the physical Go2, NBA reduces the 2-s open-loop position prediction error by 21% relative to FDM.
+            </p>
+            
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="section-title">Indoor Experiments</h2>
+            <p class="lead lead--center">
+              On the real-world test course, NBA completes seven of eight runs and the baselines none.
+            </p>
+            <div class="scene-tabs" role="tablist" aria-label="Indoor experiment">
+              <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-course" aria-controls="indoor-course" aria-selected="true">Abstraction</button>
+              <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-rock" aria-controls="indoor-rock" aria-selected="false" tabindex="-1">Rock Garden</button>
+              <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-planners" aria-controls="indoor-planners" aria-selected="false" tabindex="-1">Motion Planners</button>
+            </div>
+            <div class="video-grid video-grid--2 scene-panel" id="indoor-course" role="tabpanel" aria-labelledby="tab-indoor-course">
+              <figure class="video-card video-card--letterbox"><video data-src="static/videos/real_course.mp4" poster="static/posters/real_course.jpg" muted loop playsinline controls preload="none"></video><figcaption>MoE-CTS</figcaption></figure>
+              <figure class="video-card"><video data-src="static/videos/real_course_dreamwaq.mp4" poster="static/posters/real_course_dreamwaq.jpg" muted loop playsinline controls preload="none"></video><figcaption>DreamWaQ</figcaption></figure>
+              <figure class="video-card"><video data-src="static/videos/real_course_himloco.mp4" poster="static/posters/real_course_himloco.jpg" muted loop playsinline controls preload="none"></video><figcaption>HIMLoco</figcaption></figure>
+              <figure class="video-card"><video data-src="static/videos/real_course_isaac.mp4" poster="static/posters/real_course_isaac.jpg" muted loop playsinline controls preload="none"></video><figcaption>Isaac-Rough</figcaption></figure>
+            </div>
+            <div class="video-grid video-grid--2 scene-panel" id="indoor-rock" role="tabpanel" aria-labelledby="tab-indoor-rock" hidden>
+              <figure class="video-card video-card--43x30"><video data-src="static/videos/real_rock_cts_full.mp4" poster="static/posters/real_rock_cts_full.jpg" muted loop playsinline controls preload="none"></video><figcaption>MoE-CTS</figcaption></figure>
+              <figure class="video-card video-card--43x30"><video data-src="static/videos/real_rock_dreamwaq_full.mp4" poster="static/posters/real_rock_dreamwaq_full.jpg" muted loop playsinline controls preload="none"></video><figcaption>DreamWaQ</figcaption></figure>
+              <figure class="video-card video-card--43x30"><video data-src="static/videos/real_rock_himloco_full.mp4" poster="static/posters/real_rock_himloco_full.jpg" muted loop playsinline controls preload="none"></video><figcaption>HIMLoco</figcaption></figure>
+              <figure class="video-card video-card--43x30"><video data-src="static/videos/real_rock_isaac_full.mp4" poster="static/posters/real_rock_isaac_full.jpg" muted loop playsinline controls preload="none"></video><figcaption>Isaac-Rough</figcaption></figure>
+            </div>
+            <div class="video-grid video-grid--2 scene-panel" id="indoor-planners" role="tabpanel" aria-labelledby="tab-indoor-planners" hidden>
+              <figure class="video-card"><video data-src="static/videos/real_course_mppi.mp4" poster="static/posters/real_course_mppi.jpg" muted loop playsinline controls preload="none"></video><figcaption>MPPI</figcaption></figure>
+              <figure class="video-card"><video data-src="static/videos/real_planner_dwa.mp4" poster="static/posters/real_planner_dwa.jpg" muted loop playsinline controls preload="none"></video><figcaption>DWA</figcaption></figure>
+              <figure class="video-card"><video data-src="static/videos/real_planner_teb.mp4" poster="static/posters/real_planner_teb.jpg" muted loop playsinline controls preload="none"></video><figcaption>TEB</figcaption></figure>
+              <figure class="video-card"><video data-src="static/videos/real_planner_ego.mp4" poster="static/posters/real_planner_ego.jpg" muted loop playsinline controls preload="none"></video><figcaption>EGO-Planner</figcaption></figure>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="section-title">Outdoor Experiments</h2>
+            <div class="scene-tabs" role="tablist" aria-label="Outdoor experiment">
+              <button type="button" class="scene-tabs__tab" role="tab" id="tab-outdoor-steps-forest" aria-controls="outdoor-steps-forest" aria-selected="true">Timber Steps &amp; Forest Path</button>
+              <button type="button" class="scene-tabs__tab" role="tab" id="tab-outdoor-trail-floor" aria-controls="outdoor-trail-floor" aria-selected="false" tabindex="-1">Gravel Trail &amp; Forest Floor</button>
+              <button type="button" class="scene-tabs__tab" role="tab" id="tab-outdoor-lakeside-leaves" aria-controls="outdoor-lakeside-leaves" aria-selected="false" tabindex="-1">Lakeside &amp; Leaf Litter</button>
+            </div>
+            <div class="scene-panel scene-panel--rows" id="outdoor-steps-forest" role="tabpanel" aria-labelledby="tab-outdoor-steps-forest">
+              <div class="video-grid video-grid--2 video-pair">
+                
+                <figure class="video-card" data-gsreplay="steps"><video data-src="static/videos/hero_outdoor.mp4" poster="static/posters/hero_outdoor.jpg" muted loop playsinline controls preload="none"></video><figcaption>Timber Steps &middot; third-person view</figcaption></figure>
+                <figure class="video-card v3d-slot"><div data-bagreplay="steps"></div><video class="v3d-fallback" data-src="static/videos/real_steps_route.mp4" poster="static/posters/real_steps_route.jpg" muted playsinline preload="none" data-follow></video><figcaption>Timber Steps &middot; rosbag replay</figcaption></figure>
+              </div>
+              <div class="video-grid video-grid--2 video-pair">
+                <figure class="video-card"><video data-src="static/videos/real_forest.mp4" poster="static/posters/real_forest.jpg" muted loop playsinline controls preload="none"></video><figcaption>Forest Path &middot; third-person view</figcaption></figure>
+                <figure class="video-card v3d-slot"><div data-bagreplay="forest"></div><video class="v3d-fallback" data-src="static/videos/real_forest_route.mp4" poster="static/posters/real_forest_route.jpg" muted playsinline preload="none" data-follow></video><figcaption>Forest Path &middot; rosbag replay</figcaption></figure>
+              </div>
+            </div>
+            <div class="scene-panel scene-panel--rows" id="outdoor-trail-floor" role="tabpanel" aria-labelledby="tab-outdoor-trail-floor" hidden>
+              <div class="video-grid video-grid--2 video-pair">
+                <figure class="video-card"><video data-src="static/videos/real_trail.mp4" poster="static/posters/real_trail.jpg" muted loop playsinline controls preload="none"></video><figcaption>Gravel Trail &middot; third-person view</figcaption></figure>
+                <figure class="video-card v3d-slot"><div data-bagreplay="trail"></div><video class="v3d-fallback" data-src="static/videos/real_trail_route.mp4" poster="static/posters/real_trail_route.jpg" muted playsinline preload="none" data-follow></video><figcaption>Gravel Trail &middot; rosbag replay</figcaption></figure>
+              </div>
+              <div class="video-grid video-grid--2 video-pair">
+                <figure class="video-card"><video data-src="static/videos/real_floor.mp4" poster="static/posters/real_floor.jpg" muted loop playsinline controls preload="none"></video><figcaption>Forest Floor &middot; third-person view</figcaption></figure>
+                <figure class="video-card v3d-slot"><div data-bagreplay="floor"></div><video class="v3d-fallback" data-src="static/videos/real_floor_route.mp4" poster="static/posters/real_floor_route.jpg" muted playsinline preload="none" data-follow></video><figcaption>Forest Floor &middot; rosbag replay</figcaption></figure>
+              </div>
+            </div>
+            <div class="scene-panel scene-panel--rows" id="outdoor-lakeside-leaves" role="tabpanel" aria-labelledby="tab-outdoor-lakeside-leaves" hidden>
+              <div class="video-grid video-grid--2 video-pair">
+                <figure class="video-card"><video data-src="static/videos/real_lakeside.mp4" poster="static/posters/real_lakeside.jpg" muted loop playsinline controls preload="none"></video><figcaption>Lakeside &middot; third-person view</figcaption></figure>
+                <figure class="video-card v3d-slot"><div data-bagreplay="lakeside"></div><video class="v3d-fallback" data-src="static/videos/real_lakeside_route.mp4" poster="static/posters/real_lakeside_route.jpg" muted playsinline preload="none" data-follow></video><figcaption>Lakeside &middot; rosbag replay</figcaption></figure>
+              </div>
+              <div class="video-grid video-grid--2 video-pair">
+                <figure class="video-card"><video data-src="static/videos/real_leaves.mp4" poster="static/posters/real_leaves.jpg" muted loop playsinline controls preload="none"></video><figcaption>Leaf Litter &middot; third-person view</figcaption></figure>
+                <figure class="video-card v3d-slot"><div data-bagreplay="leaves"></div><video class="v3d-fallback" data-src="static/videos/real_leaves_route.mp4" poster="static/posters/real_leaves_route.jpg" muted playsinline preload="none" data-follow></video><figcaption>Leaf Litter &middot; rosbag replay</figcaption></figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="wrap">
+            <h2 class="section-title">Generalizable Abstraction for Unseen Locomotion Policies</h2>
+            <p class="lead lead--center">
+              The Go2 navigates with a generated abstraction under four locomotion policies that were never used in training.
+            </p>
+            
+            <div class="video-grid video-grid--2">
+              <figure class="video-card"><video data-src="static/videos/gen_irf.mp4" poster="static/posters/gen_irf.jpg" muted loop playsinline controls preload="none"></video><figcaption>IRF</figcaption></figure>
+              <figure class="video-card"><video data-src="static/videos/gen_threeleg.mp4" poster="static/posters/gen_threeleg.jpg" muted loop playsinline controls preload="none"></video><figcaption>Three-Leg</figcaption></figure>
+              <figure class="video-card"><video data-src="static/videos/gen_prance.mp4" poster="static/posters/gen_prance.jpg" muted loop playsinline controls preload="none"></video><figcaption>Prance</figcaption></figure>
+              <figure class="video-card"><video data-src="static/videos/gen_crouch.mp4" poster="static/posters/gen_crouch.jpg" muted loop playsinline controls preload="none"></video><figcaption>Crouch</figcaption></figure>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap wrap--text">
+        <h2 class="section-title">BibTeX</h2>
+        <p class="lead lead--center">If you use NBA in your research, please cite our paper:</p>
+        <div class="bibtex">
+          <button class="bibtex__copy" type="button" data-copy="#bibtex-text">Copy</button>
+<pre id="bibtex-text">@misc{lu2026nba,
+  title  = {Navigate By Abstraction: Learning Accurate Quadruped Navigation on Rough Terrain},
+  author = {Lu, Yuanjie and Han, Dongqi and Hou, Zhenyu and Li, Dongsheng and Mao, Chengzhi and Xiao, Xuesu},
+  year   = {2026},
+  note   = {Under review}
+}</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="static/js/site.js?v=14"></script>
+  <script type="module" src="static/viewer3d/viewer.js?v=8"></script>
+  <script type="module" src="static/viewer3d/predict.js?v=7"></script>
+  <script type="module" src="static/viewer3d/navreplay.js?v=7"></script>
+  <script type="module" src="static/viewer3d/wbpredict.js?v=5"></script>
+  <script type="module" src="static/viewer3d/gsreplay.js?v=5"></script>
+  <script type="module" src="static/viewer3d/bagreplay.js?v=2"></script>
+</body>
+</html>
