@@ -193,6 +193,13 @@
   "3D view: the real robot and the models' predicted motion over the next 1.5 s": "3D 视图：实际机器人，以及各模型对接下来 1.5 s 运动的预测",
   "Models shown": "显示的模型",
   "Side by side": "并排对比",
+  "All four": "全部四个",
+  "Pick two to compare": "选两个对比",
+  "NBA (ours)": "NBA（本文方法）",
+  "Method": "方法",
+  "Navigation method": "导航方法",
+  "Stuck": "卡住",
+  "No FDM run": "没有 FDM 的录像",
   "Back to all four models": "返回全部四个模型",
   "Prediction time": "预测时间",
   "Real robot": "实际机器人",
@@ -239,9 +246,7 @@
   "The whole 1.5 s rollout. DDP rolls out every candidate like this at each solve.": "完整的 1.5 s 推演。DDP 每次求解都会这样推演每一条候选轨迹。",
   "Replay at 0.5×: the real robot (grey) and the predicted body at the same instant. Card: predicted vs actual joint angles (gap shaded) and the position / height error.": "0.5× 回放：同一时刻的实际机器人（灰色）与预测的身体。卡片：预测与实际关节角（阴影为差距），以及位置 / 高度误差。",
   "Replay at 0.5×: the real robot (white) and the predicted body at the same instant. Card: predicted vs actual joint angles (gap shaded) and the position / height error.": "0.5× 回放：同一时刻的实际机器人（白色）与预测的身体。卡片：预测与实际关节角（阴影为差距），以及位置 / 高度误差。",
-  "other policy": "其他策略",
-  "All four": "全部四个",
-  "Pick two to compare": "选两个对比"
+  "other policy": "其他策略"
  },
  "patterns": [
   [
@@ -329,6 +334,10 @@
    "局部目标移动了 {0} m"
   ],
   [
+   "(\\d+) s",
+   "{0} 秒"
+  ],
+  [
    "Success( +)(\\d+\\.\\d) s",
    "成功{0}{1} s"
   ],
@@ -402,7 +411,8 @@
   "isaac_rough",
   "x",
   "y",
-  "yaw"
+  "yaw",
+  "·"
  ],
  "videos": [
   "predict_compare_all",

@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="static/css/site.css?v=22">
+  <link rel="stylesheet" href="static/css/site.css?v=28">
   <link rel="stylesheet" href="static/viewer3d/viewer.css?v=3">
   <link rel="stylesheet" href="static/viewer3d/cammode.css?v=1">
   <link rel="stylesheet" href="static/viewer3d/predict.css?v=4">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/viewer3d/bagreplay.css?v=1">
   <link rel="stylesheet" href="static/css/i18n.css?v=1">
   
-  <script src="static/js/i18n.js?v=1"></script>
+  <script src="static/js/i18n.js?v=2"></script>
   <script type="importmap">{ "imports": { "three": "./static/viewer3d/vendor/three.module.min.js", "three/addons/": "./static/viewer3d/vendor/addons/" } }</script>
 </head>
 <body>
@@ -368,23 +368,76 @@
               <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-rock" aria-controls="indoor-rock" aria-selected="false" tabindex="-1">Rock Garden</button>
               <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-planners" aria-controls="indoor-planners" aria-selected="false" tabindex="-1">Motion Planners</button>
             </div>
-            <div class="video-grid video-grid--2 scene-panel" id="indoor-course" role="tabpanel" aria-labelledby="tab-indoor-course">
-              <figure class="video-card video-card--letterbox"><video data-src="static/videos/real_course.mp4" poster="static/posters/real_course.jpg" muted loop playsinline controls preload="none"></video><figcaption>MoE-CTS</figcaption></figure>
-              <figure class="video-card"><video data-src="static/videos/real_course_dreamwaq.mp4" poster="static/posters/real_course_dreamwaq.jpg" muted loop playsinline controls preload="none"></video><figcaption>DreamWaQ</figcaption></figure>
-              <figure class="video-card"><video data-src="static/videos/real_course_himloco.mp4" poster="static/posters/real_course_himloco.jpg" muted loop playsinline controls preload="none"></video><figcaption>HIMLoco</figcaption></figure>
-              <figure class="video-card"><video data-src="static/videos/real_course_isaac.mp4" poster="static/posters/real_course_isaac.jpg" muted loop playsinline controls preload="none"></video><figcaption>Isaac-Rough</figcaption></figure>
+            <div class="scene-panel" id="indoor-course" role="tabpanel" aria-labelledby="tab-indoor-course">
+              <div class="scene-tabs method-tabs" role="tablist" aria-label="Navigation method">
+                <span class="method-tabs__label" aria-hidden="true">Method</span>
+                <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-course-nba" aria-controls="indoor-course-nba" aria-selected="true">NBA (ours)</button>
+                <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-course-tal" aria-controls="indoor-course-tal" aria-selected="false" tabindex="-1">TAL</button>
+                <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-course-kul" aria-controls="indoor-course-kul" aria-selected="false" tabindex="-1">Kulkarni</button>
+                <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-course-fdm" aria-controls="indoor-course-fdm" aria-selected="false" tabindex="-1">FDM</button>
+              </div>
+              <div class="video-grid video-grid--2 scene-panel" id="indoor-course-nba" role="tabpanel" aria-labelledby="tab-indoor-course-nba">
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="54.4" data-outcome-time="106"><video data-src="static/videos/real_course_v2_cts_nba.mp4" poster="static/posters/real_course_v2_cts_nba.jpg" muted playsinline controls preload="none"></video><figcaption>MoE-CTS</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="46.0" data-outcome-time="88"><video data-src="static/videos/real_course_v2_dreamwaq_nba.mp4" poster="static/posters/real_course_v2_dreamwaq_nba.jpg" muted playsinline controls preload="none"></video><figcaption>DreamWaQ</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="42.27" data-outcome-time="82"><video data-src="static/videos/real_course_v2_himloco_nba.mp4" poster="static/posters/real_course_v2_himloco_nba.jpg" muted playsinline controls preload="none"></video><figcaption>HIMLoco</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="38.0" data-outcome-time="64"><video data-src="static/videos/real_course_v2_isaac_nba.mp4" poster="static/posters/real_course_v2_isaac_nba.jpg" muted playsinline controls preload="none"></video><figcaption>Isaac-Rough</figcaption></figure>
+              </div>
+              <div class="video-grid video-grid--2 scene-panel" id="indoor-course-tal" role="tabpanel" aria-labelledby="tab-indoor-course-tal" hidden>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="12.37"><video data-src="static/videos/real_course_v2_cts_tal.mp4" poster="static/posters/real_course_v2_cts_tal.jpg" muted playsinline controls preload="none"></video><figcaption>MoE-CTS</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="2.5"><video data-src="static/videos/real_course_v2_dreamwaq_tal.mp4" poster="static/posters/real_course_v2_dreamwaq_tal.jpg" muted playsinline controls preload="none"></video><figcaption>DreamWaQ</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="fall" data-outcome-at="7.27"><video data-src="static/videos/real_course_v2_himloco_tal.mp4" poster="static/posters/real_course_v2_himloco_tal.jpg" muted playsinline controls preload="none"></video><figcaption>HIMLoco</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="6.7"><video data-src="static/videos/real_course_v2_isaac_tal.mp4" poster="static/posters/real_course_v2_isaac_tal.jpg" muted playsinline controls preload="none"></video><figcaption>Isaac-Rough</figcaption></figure>
+              </div>
+              <div class="video-grid video-grid--2 scene-panel" id="indoor-course-kul" role="tabpanel" aria-labelledby="tab-indoor-course-kul" hidden>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="28.77"><video data-src="static/videos/real_course_v2_cts_kul.mp4" poster="static/posters/real_course_v2_cts_kul.jpg" muted playsinline controls preload="none"></video><figcaption>MoE-CTS</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="fall" data-outcome-at="10.77"><video data-src="static/videos/real_course_v2_dreamwaq_kul.mp4" poster="static/posters/real_course_v2_dreamwaq_kul.jpg" muted playsinline controls preload="none"></video><figcaption>DreamWaQ</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="11.97"><video data-src="static/videos/real_course_v2_himloco_kul.mp4" poster="static/posters/real_course_v2_himloco_kul.jpg" muted playsinline controls preload="none"></video><figcaption>HIMLoco</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="fall" data-outcome-at="7.67"><video data-src="static/videos/real_course_v2_isaac_kul.mp4" poster="static/posters/real_course_v2_isaac_kul.jpg" muted playsinline controls preload="none"></video><figcaption>Isaac-Rough</figcaption></figure>
+              </div>
+              <div class="video-grid video-grid--2 scene-panel" id="indoor-course-fdm" role="tabpanel" aria-labelledby="tab-indoor-course-fdm" hidden>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="30.4"><video data-src="static/videos/real_course_v2_cts_fdm.mp4" poster="static/posters/real_course_v2_cts_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>MoE-CTS</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="32.37"><video data-src="static/videos/real_course_v2_dreamwaq_fdm.mp4" poster="static/posters/real_course_v2_dreamwaq_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>DreamWaQ</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="fall" data-outcome-at="24.5"><video data-src="static/videos/real_course_v2_himloco_fdm.mp4" poster="static/posters/real_course_v2_himloco_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>HIMLoco</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="39.5"><video data-src="static/videos/real_course_v2_isaac_fdm.mp4" poster="static/posters/real_course_v2_isaac_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>Isaac-Rough</figcaption></figure>
+              </div>
             </div>
-            <div class="video-grid video-grid--2 scene-panel" id="indoor-rock" role="tabpanel" aria-labelledby="tab-indoor-rock" hidden>
-              <figure class="video-card video-card--43x30"><video data-src="static/videos/real_rock_cts_full.mp4" poster="static/posters/real_rock_cts_full.jpg" muted loop playsinline controls preload="none"></video><figcaption>MoE-CTS</figcaption></figure>
-              <figure class="video-card video-card--43x30"><video data-src="static/videos/real_rock_dreamwaq_full.mp4" poster="static/posters/real_rock_dreamwaq_full.jpg" muted loop playsinline controls preload="none"></video><figcaption>DreamWaQ</figcaption></figure>
-              <figure class="video-card video-card--43x30"><video data-src="static/videos/real_rock_himloco_full.mp4" poster="static/posters/real_rock_himloco_full.jpg" muted loop playsinline controls preload="none"></video><figcaption>HIMLoco</figcaption></figure>
-              <figure class="video-card video-card--43x30"><video data-src="static/videos/real_rock_isaac_full.mp4" poster="static/posters/real_rock_isaac_full.jpg" muted loop playsinline controls preload="none"></video><figcaption>Isaac-Rough</figcaption></figure>
+            <div class="scene-panel" id="indoor-rock" role="tabpanel" aria-labelledby="tab-indoor-rock" hidden>
+              <div class="scene-tabs method-tabs" role="tablist" aria-label="Navigation method">
+                <span class="method-tabs__label" aria-hidden="true">Method</span>
+                <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-rock-nba" aria-controls="indoor-rock-nba" aria-selected="true">NBA (ours)</button>
+                <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-rock-fdm" aria-controls="indoor-rock-fdm" aria-selected="false" tabindex="-1">FDM</button>
+              </div>
+              <div class="video-grid video-grid--2 scene-panel" id="indoor-rock-nba" role="tabpanel" aria-labelledby="tab-indoor-rock-nba">
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="31.0" data-outcome-time="46"><video data-src="static/videos/real_rock_v2_cts_nba.mp4" poster="static/posters/real_rock_v2_cts_nba.jpg" muted playsinline controls preload="none"></video><figcaption>MoE-CTS</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="24.0" data-outcome-time="40"><video data-src="static/videos/real_rock_v2_dreamwaq_nba.mp4" poster="static/posters/real_rock_v2_dreamwaq_nba.jpg" muted playsinline controls preload="none"></video><figcaption>DreamWaQ</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="44.0" data-outcome-time="78"><video data-src="static/videos/real_rock_v2_himloco_nba.mp4" poster="static/posters/real_rock_v2_himloco_nba.jpg" muted playsinline controls preload="none"></video><figcaption>HIMLoco</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="30.77" data-outcome-time="55"><video data-src="static/videos/real_rock_v2_isaac_nba.mp4" poster="static/posters/real_rock_v2_isaac_nba.jpg" muted playsinline controls preload="none"></video><figcaption>Isaac-Rough</figcaption></figure>
+              </div>
+              <div class="video-grid video-grid--2 scene-panel" id="indoor-rock-fdm" role="tabpanel" aria-labelledby="tab-indoor-rock-fdm" hidden>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="14.3"><video data-src="static/videos/real_rock_v2_cts_fdm.mp4" poster="static/posters/real_rock_v2_cts_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>MoE-CTS</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="31.0"><video data-src="static/videos/real_rock_v2_dreamwaq_fdm.mp4" poster="static/posters/real_rock_v2_dreamwaq_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>DreamWaQ</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="23.17"><video data-src="static/videos/real_rock_v2_himloco_fdm.mp4" poster="static/posters/real_rock_v2_himloco_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>HIMLoco</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="15.2"><video data-src="static/videos/real_rock_v2_isaac_fdm.mp4" poster="static/posters/real_rock_v2_isaac_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>Isaac-Rough</figcaption></figure>
+              </div>
             </div>
-            <div class="video-grid video-grid--2 scene-panel" id="indoor-planners" role="tabpanel" aria-labelledby="tab-indoor-planners" hidden>
-              <figure class="video-card"><video data-src="static/videos/real_course_mppi.mp4" poster="static/posters/real_course_mppi.jpg" muted loop playsinline controls preload="none"></video><figcaption>MPPI</figcaption></figure>
-              <figure class="video-card"><video data-src="static/videos/real_planner_dwa.mp4" poster="static/posters/real_planner_dwa.jpg" muted loop playsinline controls preload="none"></video><figcaption>DWA</figcaption></figure>
-              <figure class="video-card"><video data-src="static/videos/real_planner_teb.mp4" poster="static/posters/real_planner_teb.jpg" muted loop playsinline controls preload="none"></video><figcaption>TEB</figcaption></figure>
-              <figure class="video-card"><video data-src="static/videos/real_planner_ego.mp4" poster="static/posters/real_planner_ego.jpg" muted loop playsinline controls preload="none"></video><figcaption>EGO-Planner</figcaption></figure>
+            <div class="scene-panel" id="indoor-planners" role="tabpanel" aria-labelledby="tab-indoor-planners" hidden>
+              <div class="scene-tabs method-tabs" role="tablist" aria-label="Navigation method">
+                <span class="method-tabs__label" aria-hidden="true">Method</span>
+                <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-planners-nba" aria-controls="indoor-planners-nba" aria-selected="true">NBA (ours)</button>
+                <button type="button" class="scene-tabs__tab" role="tab" id="tab-indoor-planners-fdm" aria-controls="indoor-planners-fdm" aria-selected="false" tabindex="-1">FDM</button>
+              </div>
+              <div class="video-grid video-grid--2 scene-panel" id="indoor-planners-nba" role="tabpanel" aria-labelledby="tab-indoor-planners-nba">
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="19.0" data-outcome-time="30"><video data-src="static/videos/real_planner_v2_mppi_nba.mp4" poster="static/posters/real_planner_v2_mppi_nba.jpg" muted playsinline controls preload="none"></video><figcaption>MPPI</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="18.5" data-outcome-time="30"><video data-src="static/videos/real_planner_v2_dwa_nba.mp4" poster="static/posters/real_planner_v2_dwa_nba.jpg" muted playsinline controls preload="none"></video><figcaption>DWA</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="20.0" data-outcome-time="30"><video data-src="static/videos/real_planner_v2_teb_nba.mp4" poster="static/posters/real_planner_v2_teb_nba.jpg" muted playsinline controls preload="none"></video><figcaption>TEB</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="29.5" data-outcome-time="46"><video data-src="static/videos/real_planner_v2_ego_nba.mp4" poster="static/posters/real_planner_v2_ego_nba.jpg" muted playsinline controls preload="none"></video><figcaption>EGO-Planner</figcaption></figure>
+              </div>
+              <div class="video-grid video-grid--2 scene-panel" id="indoor-planners-fdm" role="tabpanel" aria-labelledby="tab-indoor-planners-fdm" hidden>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="23.57"><video data-src="static/videos/real_planner_v2_mppi_fdm.mp4" poster="static/posters/real_planner_v2_mppi_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>MPPI</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="7.0"><video data-src="static/videos/real_planner_v2_dwa_fdm.mp4" poster="static/posters/real_planner_v2_dwa_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>DWA</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="8.4"><video data-src="static/videos/real_planner_v2_teb_fdm.mp4" poster="static/posters/real_planner_v2_teb_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>TEB</figcaption></figure>
+                <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="13.2"><video data-src="static/videos/real_planner_v2_ego_fdm.mp4" poster="static/posters/real_planner_v2_ego_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>EGO-Planner</figcaption></figure>
+              </div>
             </div>
           </div>
         </section>
@@ -438,11 +491,22 @@
               The Go2 navigates with a generated abstraction under four locomotion policies that were never used in training.
             </p>
             
-            <div class="video-grid video-grid--2">
-              <figure class="video-card"><video data-src="static/videos/gen_irf.mp4" poster="static/posters/gen_irf.jpg" muted loop playsinline controls preload="none"></video><figcaption>IRF</figcaption></figure>
-              <figure class="video-card"><video data-src="static/videos/gen_threeleg.mp4" poster="static/posters/gen_threeleg.jpg" muted loop playsinline controls preload="none"></video><figcaption>Three-Leg</figcaption></figure>
-              <figure class="video-card"><video data-src="static/videos/gen_prance.mp4" poster="static/posters/gen_prance.jpg" muted loop playsinline controls preload="none"></video><figcaption>Prance</figcaption></figure>
-              <figure class="video-card"><video data-src="static/videos/gen_crouch.mp4" poster="static/posters/gen_crouch.jpg" muted loop playsinline controls preload="none"></video><figcaption>Crouch</figcaption></figure>
+            <div class="scene-tabs method-tabs" role="tablist" aria-label="Navigation method">
+              <span class="method-tabs__label" aria-hidden="true">Method</span>
+              <button type="button" class="scene-tabs__tab" role="tab" id="tab-gen-real-nba" aria-controls="gen-real-nba" aria-selected="true">NBA (ours)</button>
+              <button type="button" class="scene-tabs__tab" role="tab" id="tab-gen-real-fdm" aria-controls="gen-real-fdm" aria-selected="false" tabindex="-1">FDM</button>
+            </div>
+            <div class="video-grid video-grid--2 scene-panel" id="gen-real-nba" role="tabpanel" aria-labelledby="tab-gen-real-nba">
+              <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="24.27" data-outcome-time="46"><video data-src="static/videos/gen_v2_irf_nba.mp4" poster="static/posters/gen_v2_irf_nba.jpg" muted playsinline controls preload="none"></video><figcaption>IRF</figcaption></figure>
+              <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="13.1"><video data-src="static/videos/gen_v2_threeleg_nba.mp4" poster="static/posters/gen_v2_threeleg_nba.jpg" muted playsinline controls preload="none"></video><figcaption>Three-Leg</figcaption></figure>
+              <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="41.5" data-outcome-time="78"><video data-src="static/videos/gen_v2_prance_nba.mp4" poster="static/posters/gen_v2_prance_nba.jpg" muted playsinline controls preload="none"></video><figcaption>Prance</figcaption></figure>
+              <figure class="video-card video-card--43x30" data-outcome="success" data-outcome-at="47.27" data-outcome-time="91"><video data-src="static/videos/gen_v2_crouch_nba.mp4" poster="static/posters/gen_v2_crouch_nba.jpg" muted playsinline controls preload="none"></video><figcaption>Crouch</figcaption></figure>
+            </div>
+            <div class="video-grid video-grid--2 scene-panel" id="gen-real-fdm" role="tabpanel" aria-labelledby="tab-gen-real-fdm" hidden>
+              <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="6.6"><video data-src="static/videos/gen_v2_irf_fdm.mp4" poster="static/posters/gen_v2_irf_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>IRF</figcaption></figure>
+              <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="4.5"><video data-src="static/videos/gen_v2_threeleg_fdm.mp4" poster="static/posters/gen_v2_threeleg_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>Three-Leg</figcaption></figure>
+              <div class="video-card video-card--43x30 video-card--empty"><p class="video-card__empty">No FDM run</p><p class="video-card__caption">Prance</p></div>
+              <figure class="video-card video-card--43x30" data-outcome="collision" data-outcome-at="12.5"><video data-src="static/videos/gen_v2_crouch_fdm.mp4" poster="static/posters/gen_v2_crouch_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>Crouch</figcaption></figure>
             </div>
           </div>
         </section>
@@ -468,12 +532,12 @@
 
   </main>
 
-  <script src="static/js/site.js?v=14"></script>
+  <script src="static/js/site.js?v=16"></script>
   <script type="module" src="static/viewer3d/viewer.js?v=8"></script>
   <script type="module" src="static/viewer3d/predict.js?v=7"></script>
   <script type="module" src="static/viewer3d/navreplay.js?v=7"></script>
   <script type="module" src="static/viewer3d/wbpredict.js?v=5"></script>
   <script type="module" src="static/viewer3d/gsreplay.js?v=5"></script>
-  <script type="module" src="static/viewer3d/bagreplay.js?v=2"></script>
+  <script type="module" src="static/viewer3d/bagreplay.js?v=3"></script>
 </body>
 </html>
