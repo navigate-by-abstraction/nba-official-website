@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="static/css/site.css?v=30">
+  <link rel="stylesheet" href="static/css/site.css?v=31">
   <link rel="stylesheet" href="static/viewer3d/viewer.css?v=3">
   <link rel="stylesheet" href="static/viewer3d/cammode.css?v=1">
   <link rel="stylesheet" href="static/viewer3d/predict.css?v=4">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/viewer3d/bagreplay.css?v=1">
   <link rel="stylesheet" href="static/css/i18n.css?v=1">
   
-  <script src="static/js/i18n.js?v=3"></script>
+  <script src="static/js/i18n.js?v=5"></script>
   <script type="importmap">{ "imports": { "three": "./static/viewer3d/vendor/three.module.min.js", "three/addons/": "./static/viewer3d/vendor/addons/" } }</script>
 </head>
 <body>
@@ -383,6 +383,7 @@
                   <button type="button" class="scene-tabs__tab" data-value="tal" aria-pressed="true">TAL</button>
                   <button type="button" class="scene-tabs__tab" data-value="kul" aria-pressed="true">Kulkarni</button>
                   <button type="button" class="scene-tabs__tab" data-value="fdm" aria-pressed="true">FDM</button>
+                  <button type="button" class="scene-tabs__tab cmp-restart" title="Restart all clips together">Restart all</button>
                 </div>
               </div>
               <div class="video-grid video-grid--2 cmp-grid">
@@ -393,7 +394,7 @@
                 <figure data-row="dreamwaq" data-col="nba" hidden class="video-card video-card--ar" style="--ar: 1280 / 720" data-outcome="success" data-outcome-at="41.9" data-outcome-time="84"><video data-src="static/videos/real_course_v6_dreamwaq_nba.mp4" poster="static/posters/real_course_v6_dreamwaq_nba.jpg" muted playsinline controls preload="none"></video><figcaption>NBA (ours)</figcaption></figure>
                 <figure data-row="dreamwaq" data-col="tal" hidden class="video-card video-card--ar" style="--ar: 1280 / 720" data-outcome="fall" data-outcome-at="9.5"><video data-src="static/videos/real_course_v7_dreamwaq_tal.mp4" poster="static/posters/real_course_v7_dreamwaq_tal.jpg" muted playsinline controls preload="none"></video><figcaption>TAL</figcaption></figure>
                 <figure data-row="dreamwaq" data-col="kul" hidden class="video-card video-card--ar" style="--ar: 1280 / 720" data-outcome="fall" data-outcome-at="7.93"><video data-src="static/videos/real_course_v6_dreamwaq_kul.mp4" poster="static/posters/real_course_v6_dreamwaq_kul.jpg" muted playsinline controls preload="none"></video><figcaption>Kulkarni</figcaption></figure>
-                <figure data-row="dreamwaq" data-col="fdm" hidden class="video-card video-card--ar" style="--ar: 1280 / 720" data-outcome="collision" data-outcome-at="44.27"><video data-src="static/videos/real_course_v6_dreamwaq_fdm.mp4" poster="static/posters/real_course_v6_dreamwaq_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>FDM</figcaption></figure>
+                <figure data-row="dreamwaq" data-col="fdm" hidden class="video-card video-card--ar" style="--ar: 1280 / 720" data-outcome="timeout" data-outcome-at="44.27"><video data-src="static/videos/real_course_v6_dreamwaq_fdm.mp4" poster="static/posters/real_course_v6_dreamwaq_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>FDM</figcaption></figure>
                 <figure data-row="himloco" data-col="nba" hidden class="video-card video-card--ar" style="--ar: 1280 / 720" data-outcome="success" data-outcome-at="39.7" data-outcome-time="79"><video data-src="static/videos/real_course_v6_himloco_nba.mp4" poster="static/posters/real_course_v6_himloco_nba.jpg" muted playsinline controls preload="none"></video><figcaption>NBA (ours)</figcaption></figure>
                 <figure data-row="himloco" data-col="tal" hidden class="video-card video-card--ar" style="--ar: 1280 / 720" data-outcome="fall" data-outcome-at="6.97"><video data-src="static/videos/real_course_v6_himloco_tal.mp4" poster="static/posters/real_course_v6_himloco_tal.jpg" muted playsinline controls preload="none"></video><figcaption>TAL</figcaption></figure>
                 <figure data-row="himloco" data-col="kul" hidden class="video-card video-card--ar" style="--ar: 1280 / 720" data-outcome="collision" data-outcome-at="10.8"><video data-src="static/videos/real_course_v6_himloco_kul.mp4" poster="static/posters/real_course_v6_himloco_kul.jpg" muted playsinline controls preload="none"></video><figcaption>Kulkarni</figcaption></figure>
@@ -417,15 +418,16 @@
                   <span class="method-tabs__label" aria-hidden="true">Methods</span>
                   <button type="button" class="scene-tabs__tab" data-value="nba" aria-pressed="true">NBA (ours)</button>
                   <button type="button" class="scene-tabs__tab" data-value="fdm" aria-pressed="true">FDM</button>
+                  <button type="button" class="scene-tabs__tab cmp-restart" title="Restart all clips together">Restart all</button>
                 </div>
               </div>
               <div class="video-grid video-grid--2 cmp-grid">
                 <figure data-row="cts" data-col="nba" class="video-card video-card--ar" style="--ar: 1110 / 720" data-outcome="success" data-outcome-at="22.3" data-outcome-time="45"><video data-src="static/videos/real_rock_v6_cts_nba.mp4" poster="static/posters/real_rock_v6_cts_nba.jpg" muted playsinline controls preload="none"></video><figcaption>NBA (ours)</figcaption></figure>
                 <figure data-row="cts" data-col="fdm" class="video-card video-card--ar" style="--ar: 1110 / 720" data-outcome="collision" data-outcome-at="6.23"><video data-src="static/videos/real_rock_v7_cts_fdm.mp4" poster="static/posters/real_rock_v7_cts_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>FDM</figcaption></figure>
                 <figure data-row="dreamwaq" data-col="nba" hidden class="video-card video-card--ar" style="--ar: 1110 / 720" data-outcome="success" data-outcome-at="19.67" data-outcome-time="39"><video data-src="static/videos/real_rock_v6_dreamwaq_nba.mp4" poster="static/posters/real_rock_v6_dreamwaq_nba.jpg" muted playsinline controls preload="none"></video><figcaption>NBA (ours)</figcaption></figure>
-                <figure data-row="dreamwaq" data-col="fdm" hidden class="video-card video-card--ar" style="--ar: 1110 / 720" data-outcome="collision" data-outcome-at="42.5"><video data-src="static/videos/real_rock_v6_dreamwaq_fdm.mp4" poster="static/posters/real_rock_v6_dreamwaq_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>FDM</figcaption></figure>
+                <figure data-row="dreamwaq" data-col="fdm" hidden class="video-card video-card--ar" style="--ar: 1110 / 720" data-outcome="timeout" data-outcome-at="42.5"><video data-src="static/videos/real_rock_v6_dreamwaq_fdm.mp4" poster="static/posters/real_rock_v6_dreamwaq_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>FDM</figcaption></figure>
                 <figure data-row="himloco" data-col="nba" hidden class="video-card video-card--ar" style="--ar: 1110 / 720" data-outcome="success" data-outcome-at="37.93" data-outcome-time="76"><video data-src="static/videos/real_rock_v6_himloco_nba.mp4" poster="static/posters/real_rock_v6_himloco_nba.jpg" muted playsinline controls preload="none"></video><figcaption>NBA (ours)</figcaption></figure>
-                <figure data-row="himloco" data-col="fdm" hidden class="video-card video-card--ar" style="--ar: 1110 / 720" data-outcome="collision" data-outcome-at="35.77"><video data-src="static/videos/real_rock_v7_himloco_fdm.mp4" poster="static/posters/real_rock_v7_himloco_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>FDM</figcaption></figure>
+                <figure data-row="himloco" data-col="fdm" hidden class="video-card video-card--ar" style="--ar: 1110 / 720" data-outcome="timeout" data-outcome-at="35.77"><video data-src="static/videos/real_rock_v7_himloco_fdm.mp4" poster="static/posters/real_rock_v7_himloco_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>FDM</figcaption></figure>
                 <figure data-row="isaac" data-col="nba" hidden class="video-card video-card--ar" style="--ar: 1110 / 720" data-outcome="success" data-outcome-at="26.13" data-outcome-time="52"><video data-src="static/videos/real_rock_v6_isaac_nba.mp4" poster="static/posters/real_rock_v6_isaac_nba.jpg" muted playsinline controls preload="none"></video><figcaption>NBA (ours)</figcaption></figure>
                 <figure data-row="isaac" data-col="fdm" hidden class="video-card video-card--ar" style="--ar: 1110 / 720" data-outcome="collision" data-outcome-at="15.47"><video data-src="static/videos/real_rock_v6_isaac_fdm.mp4" poster="static/posters/real_rock_v6_isaac_fdm.jpg" muted playsinline controls preload="none"></video><figcaption>FDM</figcaption></figure>
               </div>
@@ -443,6 +445,7 @@
                   <span class="method-tabs__label" aria-hidden="true">Methods</span>
                   <button type="button" class="scene-tabs__tab" data-value="nba" aria-pressed="true">NBA (ours)</button>
                   <button type="button" class="scene-tabs__tab" data-value="fdm" aria-pressed="true">FDM</button>
+                  <button type="button" class="scene-tabs__tab cmp-restart" title="Restart all clips together">Restart all</button>
                 </div>
               </div>
               <div class="video-grid video-grid--2 cmp-grid">
@@ -521,6 +524,7 @@
                   <span class="method-tabs__label" aria-hidden="true">Methods</span>
                   <button type="button" class="scene-tabs__tab" data-value="nba" aria-pressed="true">NBA (ours)</button>
                   <button type="button" class="scene-tabs__tab" data-value="fdm" aria-pressed="true">FDM</button>
+                  <button type="button" class="scene-tabs__tab cmp-restart" title="Restart all clips together">Restart all</button>
                 </div>
               </div>
               <div class="video-grid video-grid--2 cmp-grid">
@@ -558,7 +562,7 @@
 
   </main>
 
-  <script src="static/js/site.js?v=17"></script>
+  <script src="static/js/site.js?v=19"></script>
   <script type="module" src="static/viewer3d/viewer.js?v=8"></script>
   <script type="module" src="static/viewer3d/predict.js?v=7"></script>
   <script type="module" src="static/viewer3d/navreplay.js?v=7"></script>
