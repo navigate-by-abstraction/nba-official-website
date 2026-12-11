@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="static/css/site.css?v=32">
+  <link rel="stylesheet" href="static/css/site.css?v=33">
   <link rel="stylesheet" href="static/viewer3d/viewer.css?v=3">
   <link rel="stylesheet" href="static/viewer3d/cammode.css?v=1">
   <link rel="stylesheet" href="static/viewer3d/predict.css?v=4">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/viewer3d/bagreplay.css?v=1">
   <link rel="stylesheet" href="static/css/i18n.css?v=1">
   
-  <script src="static/js/i18n.js?v=9"></script>
+  <script src="static/js/i18n.js?v=10"></script>
   <script type="importmap">{ "imports": { "three": "./static/viewer3d/vendor/three.module.min.js", "three/addons/": "./static/viewer3d/vendor/addons/" } }</script>
 </head>
 <body>
@@ -316,7 +316,7 @@
             
             <div class="v3d-slot">
               
-              <div class="video-single" data-navreplay data-scenes="genpick_1,genpick_2,genpick_3" data-labels="Example 1,Example 2,Example 3" data-pick-rows="irf:IRF,threeleg:Three-Leg,prance:Prance,crouch:Crouch" data-pick-cols="nba:NBA (ours),fdm:FDM" data-pick-notes="nba:NBA zero-shot,fdm:FDM trained on this policy" data-video="static/videos/sim_generalize.mp4" data-video-poster="static/posters/sim_generalize.jpg"></div>
+              <div class="video-single" data-navreplay data-scenes="genpick2_w195,genpick2_w37,genpick2_w227" data-labels="Example 1,Example 2,Example 3" data-pick-rows="irf:IRF,threeleg:Three-Leg,prance:Prance,crouch:Crouch" data-pick-cols="nba:NBA (ours),fdm:FDM" data-pick-notes="nba:NBA zero-shot,fdm:FDM trained on this policy" data-video="static/videos/sim_generalize_cmp_all.mp4" data-video-poster="static/posters/sim_generalize_cmp_w195.jpg" data-video-class="video-card--gencmp"></div>
               <div class="v3d-fallback">
                 <div class="scene-tabs" role="tablist" aria-label="Generalizable abstraction example">
                   <button type="button" class="scene-tabs__tab" role="tab" id="tab-gen-1" aria-controls="gen-1" aria-selected="true">Example 1</button>
@@ -324,9 +324,9 @@
                   <button type="button" class="scene-tabs__tab" role="tab" id="tab-gen-3" aria-controls="gen-3" aria-selected="false" tabindex="-1">Example 3</button>
                 </div>
                 <div class="video-single">
-                  <figure class="video-card scene-panel" id="gen-1" role="tabpanel" aria-labelledby="tab-gen-1"><video data-src="static/videos/sim_generalize.mp4" poster="static/posters/sim_generalize.jpg" muted loop playsinline controls preload="none"></video></figure>
-                  <figure class="video-card scene-panel" id="gen-2" role="tabpanel" aria-labelledby="tab-gen-2" hidden><video data-src="static/videos/sim_generalize_w37.mp4" poster="static/posters/sim_generalize_w37.jpg" muted loop playsinline controls preload="none"></video></figure>
-                  <figure class="video-card scene-panel" id="gen-3" role="tabpanel" aria-labelledby="tab-gen-3" hidden><video data-src="static/videos/sim_generalize_w90.mp4" poster="static/posters/sim_generalize_w90.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card video-card--gencmp scene-panel" id="gen-1" role="tabpanel" aria-labelledby="tab-gen-1"><video data-src="static/videos/sim_generalize_cmp_w195.mp4" poster="static/posters/sim_generalize_cmp_w195.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card video-card--gencmp scene-panel" id="gen-2" role="tabpanel" aria-labelledby="tab-gen-2" hidden><video data-src="static/videos/sim_generalize_cmp_w37.mp4" poster="static/posters/sim_generalize_cmp_w37.jpg" muted loop playsinline controls preload="none"></video></figure>
+                  <figure class="video-card video-card--gencmp scene-panel" id="gen-3" role="tabpanel" aria-labelledby="tab-gen-3" hidden><video data-src="static/videos/sim_generalize_cmp_w227.mp4" poster="static/posters/sim_generalize_cmp_w227.jpg" muted loop playsinline controls preload="none"></video></figure>
                 </div>
               </div>
             </div>
@@ -565,7 +565,7 @@
   <script src="static/js/site.js?v=20"></script>
   <script type="module" src="static/viewer3d/viewer.js?v=8"></script>
   <script type="module" src="static/viewer3d/predict.js?v=7"></script>
-  <script type="module" src="static/viewer3d/navreplay.js?v=9"></script>
+  <script type="module" src="static/viewer3d/navreplay.js?v=10"></script>
   <script type="module" src="static/viewer3d/wbpredict.js?v=5"></script>
   <script type="module" src="static/viewer3d/gsreplay.js?v=5"></script>
   <script type="module" src="static/viewer3d/bagreplay.js?v=5"></script>
